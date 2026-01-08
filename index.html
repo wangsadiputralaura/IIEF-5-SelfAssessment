@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IIEF-5 Self-Assessment</title>
+<style>
+  body { 
+    background-color: #000000; 
+    color: #FFFFFF; 
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    margin: 0;
+  }
+  
+  .container { 
+    background-color: #121212; 
+    max-width: 450px; 
+    width: 100%;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+  }
+
+  h2 { 
+    font-size: 22px; 
+    margin-bottom: 8px; 
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .description {
+    color: #B0B0B0;
+    font-size: 14px;
+    margin-bottom: 25px;
+    line-height: 1.4;
+  }
+
+  .question-block {
+    margin-bottom: 24px;
+  }
+
+  label {
+    display: block;
+    font-size: 15px;
+    font-weight: 500;
+    margin-bottom: 12px;
+    line-height: 1.4;
+  }
+
+  select {
+    width: 100%;
+    background-color: #333333;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    padding: 15px;
+    font-size: 16px;
+    appearance: none;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23AAAAAA%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m6%209%206%206%206-6%22%2F%3E%3C%2Fsvg%3E");
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+  }
+
+  .button-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 30px;
+  }
+
+  button {
+    flex: 1;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: opacity 0.2s;
+  }
+
+  .btn-calculate { background-color: #0056D2; color: white; flex: 2; }
+  .btn-reset { background-color: #333333; color: white; }
+  .btn-print { background-color: #333333; color: white; }
+  
+  button:hover { opacity: 0.8; }
+
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: #666666;
+    margin-top: 30px;
+  }
+
+  #hasil { 
+    margin-top: 20px; 
+    padding: 15px; 
+    border-radius: 8px; 
+    background: #1e1e1e;
+    text-align: center;
+    display: none; 
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Self-Assessment Disfungsi Ereksi (IIEF)</h2>
+  <p class="description">Pilih skor <strong>1–5</strong> untuk setiap pertanyaan sesuai pengalaman Anda.</p>
+
+  <form id="iiefForm">
+    <div class="question-block">
+      <label>1) Seberapa sering Anda bisa mendapatkan ereksi saat berhubungan seksual?</label>
+      <select name="q1" required>
+        <option value="5">5 – Hampir selalu / selalu</option>
+        <option value="4">4 – Sering (lebih dari setengah waktu)</option>
+        <option value="3">3 – Sekitar setengah waktu</option>
+        <option value="2">2 – Kadang-kadang (kurang dari setengah waktu)</option>
+        <option value="1">1 – Hampir tidak pernah / tidak pernah</option>
+      </select>
+    </div>
+
+    <div class="question-block">
+      <label>2) Dengan rangsangan seksual, seberapa sering ereksi cukup keras untuk penetrasi?</label>
+      <select name="q2" required>
+        <option value="5">5 – Hampir selalu / selalu</option>
+        <option value="4">4 – Sering (lebih dari setengah waktu)</option>
+        <option value="3">3 – Sekitar setengah waktu</option>
+        <option value="2">2 – Kadang-kadang (kurang dari setengah waktu)</option>
+        <option value="1">1 – Hampir tidak pernah / tidak pernah</option>
+      </select>
+    </div>
+
+    <div class="question-block">
+      <label>3) Seberapa sering Anda bisa mempertahankan ereksi setelah penetrasi?</label>
+      <select name="q3" required>
+        <option value="5">5 – Hampir selalu / selalu</option>
+        <option value="4">4 – Sering (lebih dari setengah waktu)</option>
+        <option value="3">3 – Sekitar setengah waktu</option>
+        <option value="2">2 – Kadang-kadang (kurang dari setengah waktu)</option>
+        <option value="1">1 – Hampir tidak pernah / tidak pernah</option>
+      </select>
+    </div>
+
+    <div class="question-block">
+      <label>4) Seberapa sulit mempertahankan ereksi sampai selesai? </label>
+      <select name="q4" required>
+        <option value="5">5 – Hampir selalu / selalu</option>
+        <option value="4">4 – Sering (lebih dari setengah waktu)</option>
+        <option value="3">3 – Sekitar setengah waktu</option>
+        <option value="2">2 – Kadang-kadang (kurang dari setengah waktu)</option>
+        <option value="1">1 – Hampir tidak pernah / tidak pernah</option>
+      </select>
+    </div>
+
+    <div class="question-block">
+      <label>5) Seberapa sering hubungan seksual terasa memuaskan bagi Anda?</label>
+      <select name="q5" required>
+        <option value="5">5 – Hampir selalu / selalu</option>
+        <option value="4">4 – Sering (lebih dari setengah waktu)</option>
+        <option value="3">3 – Sekitar setengah waktu</option>
+        <option value="2">2 – Kadang-kadang (kurang dari setengah waktu)</option>
+        <option value="1">1 – Hampir tidak pernah / tidak pernah</option>
+      </select>
+    </div>
+
+    <div class="button-group">
+      <button type="button" class="btn-calculate" onclick="hitungSkor()">Calculate Score</button>
+      <button type="reset" class="btn-reset">Reset</button>
+      <button type="button" class="btn-print" onclick="window.print()">Print</button>
+    </div>
+  </form>
+
+  <div id="hasil"></div>
+
+  <footer>© IIEF-5 Self-Assessment</footer>
+</div>
+
+<script>
+function hitungSkor() {
+  const form = document.getElementById('iiefForm');
+  const formData = new FormData(form);
+  let total = 0;
+  
+  for (let value of formData.values()) {
+    total += parseInt(value);
+  }
+
+  let status = "";
+  let color = "#FFFFFF";
+
+  if (total <= 7) {
+    status = "Disfungsi Ereksi Berat";
+    color = "#FF4C4C";
+  } else if (total <= 11) {
+    status = "Disfungsi Ereksi Sedang";
+    color = "#FF8C00";
+  } else if (total <= 16) {
+    status = "Disfungsi Ereksi Ringan hingga Sedang";
+    color = "#FFD700";
+  } else if (total <= 21) {
+    status = "Disfungsi Ereksi Ringan";
+    color = "#ADFF2F";
+  } else {
+    status = "Fungsi Ereksi Normal";
+    color = "#00FF7F";
+  }
+
+  const resultDiv = document.getElementById('hasil');
+  resultDiv.style.display = "block";
+  resultDiv.innerHTML = `
+    <div style="font-size: 14px; color: #B0B0B0; margin-bottom: 10px;">Hasil Evaluasi:</div>
+    <div class="score-val">${total}</div>
+    <div style="margin-top: 10px; font-weight: bold; color: ${color};">${status}</div>
+  `;
+  
+  resultDiv.scrollIntoView({ behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>
